@@ -53,7 +53,7 @@ const ami = aws.ec2.getAmi({
 // EC2 instance
 const server = new aws.ec2.Instance("web-server", {
     ami: ami.then(a => a.id),
-    instanceType: "t2.micro",
+    instanceType: "t3.micro",
     subnetId: subnet.id,
     vpcSecurityGroupIds: [sg.id],
     associatePublicIpAddress: true,
